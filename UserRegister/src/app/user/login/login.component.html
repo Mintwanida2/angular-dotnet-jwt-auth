@@ -1,0 +1,44 @@
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.18L20 8.5v7L12 19.82 4 15.5v-7L12 4.18z"/></svg>
+      </div>
+      <div class="brand-title">MyApp</div>
+      <div class="brand-sub">Welcome back</div>
+    </div>
+    <div class="gold-divider"></div>
+
+    <div class="alert-custom alert-danger-custom" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <form [formGroup]="form" (ngSubmit)="onLogin()">
+      <div class="field">
+        <label>USERNAME</label>
+        <input [class.is-invalid]="submitted && f['userName'].errors"
+               type="text" placeholder="กรอกชื่อผู้ใช้" formControlName="userName" />
+        <div class="invalid-feedback" *ngIf="submitted && f['userName'].errors">
+          กรุณากรอก Username
+        </div>
+      </div>
+      <div class="field">
+        <label>PASSWORD</label>
+        <div class="input-wrap">
+          <input [class.is-invalid]="submitted && f['password'].errors"
+                 [type]="showPassword ? 'text' : 'password'"
+                 placeholder="กรอกรหัสผ่าน" formControlName="password" />
+          <button class="toggle-btn" type="button" (click)="showPassword = !showPassword">
+            {{ showPassword ? '🙈' : '👁️' }}
+          </button>
+        </div>
+        <div class="invalid-feedback" *ngIf="submitted && f['password'].errors">
+          กรุณากรอก Password
+        </div>
+      </div>
+      <button class="btn-primary-custom" type="submit" [disabled]="loading">
+        {{ loading ? 'กำลังเข้าสู่ระบบ...' : 'Sign in' }}
+      </button>
+    </form>
+
+    <button class="btn-gold-custom" routerLink="/register">สมัครสมาชิก</button>
+  </div>
+</div>

@@ -1,0 +1,68 @@
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.18L20 8.5v7L12 19.82 4 15.5v-7L12 4.18z"/></svg>
+      </div>
+      <div class="brand-title">Create Account</div>
+      <div class="brand-sub">สมัครสมาชิกใหม่</div>
+    </div>
+    <div class="gold-divider"></div>
+
+    <div class="alert-custom alert-danger-custom" *ngIf="errorMessage">{{ errorMessage }}</div>
+    <div class="alert-custom alert-success-custom" *ngIf="successMessage">{{ successMessage }}</div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmint()">
+      <div class="field">
+        <label>USERNAME</label>
+        <input [class.is-invalid]="submitted && f['userName'].errors"
+               type="text" placeholder="อย่างน้อย 3 ตัวอักษร" formControlName="userName" />
+        <div class="invalid-feedback" *ngIf="submitted && f['userName'].errors">
+          <span *ngIf="f['userName'].errors?.['required']">กรุณากรอก Username</span>
+          <span *ngIf="f['userName'].errors?.['minlength']">อย่างน้อย 3 ตัวอักษร</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>PASSWORD</label>
+        <div class="input-wrap">
+          <input [class.is-invalid]="submitted && f['password'].errors"
+                 [type]="showPassword ? 'text' : 'password'"
+                 placeholder="อย่างน้อย 6 ตัวอักษร" formControlName="password" />
+          <button class="toggle-btn" type="button" (click)="showPassword = !showPassword">
+            {{ showPassword ? '🙈' : '👁️' }}
+          </button>
+        </div>
+        <div class="strength-bar" *ngIf="form.get('password')?.value">
+          <div class="strength-fill" [class]="strengthClass"></div>
+        </div>
+        <div class="invalid-feedback" *ngIf="submitted && f['password'].errors">
+          <span *ngIf="f['password'].errors?.['required']">กรุณากรอก Password</span>
+          <span *ngIf="f['password'].errors?.['minlength']">อย่างน้อย 6 ตัวอักษร</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>CONFIRM PASSWORD</label>
+        <div class="input-wrap">
+          <input [class.is-invalid]="submitted && (f['confirmPassword'].errors || form.errors?.['passwordMismatch'])"
+                 [type]="showConfirm ? 'text' : 'password'"
+                 placeholder="กรอกรหัสผ่านอีกครั้ง" formControlName="confirmPassword" />
+          <button class="toggle-btn" type="button" (click)="showConfirm = !showConfirm">
+            {{ showConfirm ? '🙈' : '👁️' }}
+          </button>
+        </div>
+        <div class="match-ok"
+             *ngIf="form.get('confirmPassword')?.value && !form.errors?.['passwordMismatch']">
+          ✓ Password ตรงกัน
+        </div>
+        <div class="invalid-feedback" *ngIf="submitted && form.errors?.['passwordMismatch']">
+          Password ไม่ตรงกัน
+        </div>
+      </div>
+      <button class="btn-primary-custom" type="submit" [disabled]="loading">
+        {{ loading ? 'กำลังสมัคร...' : 'Register' }}
+      </button>
+    </form>
+
+    <div class="link-row">มีบัญชีแล้ว? <a routerLink="/login">Sign in</a></div>
+  </div>
+</div>
